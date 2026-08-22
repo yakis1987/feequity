@@ -107,6 +107,11 @@ body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--
 .form button{background:var(--slate);color:#fff;border:0;border-radius:8px;padding:13px 24px;
   font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
 .form button:hover{background:#263947}
+.optin{flex:1 1 100%;display:flex;align-items:flex-start;gap:9px;margin-top:2px;
+  font-size:13.5px;color:var(--soft);line-height:1.45;cursor:pointer}
+.optin input[type=checkbox]{flex:0 0 auto;width:17px;height:17px;margin-top:1px;
+  accent-color:var(--slate);cursor:pointer;padding:0;border-radius:4px}
+.optin input[type=checkbox]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .tiny{font-size:12.5px;color:var(--faint);margin-top:11px}
 
 main{padding:38px 0 60px}
@@ -200,14 +205,20 @@ footer nav a{color:var(--soft);margin-right:16px;white-space:nowrap}
     builds: <b>what your commissions, platform charges and currency conversion actually cost you
     every year</b>.</p>
 
-    <form class="form" id="get" method="post" action="https://assets.mailerlite.com/jsonp/2552819/forms/194781901333988508/subscribe">
-      <input type="email" name="fields[email]" placeholder="you@example.com" required
+    <form class="form" id="get" method="POST" action="https://api.web3forms.com/submit">
+      <input type="hidden" name="access_key" value="68aff51d-d887-40f8-b22a-53acc3f85a70">
+      <input type="hidden" name="subject" value="Portfolio tracker request">
+      <input type="hidden" name="from_name" value="Feequity">
+      <input type="email" name="email" placeholder="you@example.com" required
              aria-label="Email address" autocomplete="email">
-      <input type="hidden" name="ml-submit" value="1">
-      <input type="hidden" name="anticsrf" value="true">
+      <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" aria-hidden="true">
       <button type="submit">Send me the sheet</button>
+      <label class="optin" for="updates">
+        <input type="checkbox" id="updates" name="updates" value="yes">
+        <span>Email me new research and occasional offers.</span>
+      </label>
     </form>
-    <p class="tiny" id="getnote">Free, no card, no trial. One email with the link. Unsubscribe whenever.</p>
+    <p class="tiny" id="getnote">Free, no card, no trial. We send the link by hand, same day. The email box is optional and off by default. Ask us to delete your address any time.</p>
   </div>
 </div>
 
@@ -385,22 +396,38 @@ footer nav a{color:var(--soft);margin-right:16px;white-space:nowrap}
 <script>
 (function(){
   var f=document.getElementById('get'), note=document.getElementById('getnote');
-  if(!f||f.action.indexOf('mailerlite')===-1)return;
+  if(!f) return;
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var b=f.querySelector('button');
+    var b=f.querySelector('button'), orig=b.textContent;
     b.disabled=true; b.textContent='Sending';
-    fetch(f.action,{method:'POST',mode:'no-cors',body:new FormData(f)})
-      .then(function(){
+    var data=Object.fromEntries(new FormData(f));
+    data.updates = data.updates ? 'yes' : 'no';
+    data.subject = data.updates==='yes'
+      ? 'Portfolio tracker request + email opt-in'
+      : 'Portfolio tracker request';
+    fetch(f.action,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(data)
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(j && j.success){
         f.style.display='none';
-        note.innerHTML='Check your inbox, the link is on its way. If nothing arrives within a few '+
-          'minutes, look in spam or write to <a href="mailto:hello@feequity.com">hello@feequity.com</a>.';
-      })
-      .catch(function(){
-        b.disabled=false; b.textContent='Send me the sheet';
-        note.innerHTML='That did not go through. Try again, or email '+
-          '<a href="mailto:hello@feequity.com">hello@feequity.com</a> and the link comes back by hand.';
-      });
+        note.innerHTML='Got it. The sheet goes out by hand, usually within a few hours and '+
+          'always the same day. If it has not arrived by tomorrow, write to '+
+          '<a href="mailto:hello@feequity.com">hello@feequity.com</a> and we will send it again.';
+      } else {
+        throw new Error('rejected');
+      }
+    })
+    .catch(function(){
+      b.disabled=false; b.textContent=orig;
+      note.innerHTML='That did not go through. Email '+
+        '<a href="mailto:hello@feequity.com">hello@feequity.com</a> and we will send the sheet '+
+        'straight back.';
+    });
   });
 })();
 </script>
