@@ -1,0 +1,104 @@
+/* Feequity, brutalist theme. Loaded after each page's own <style>, so it
+   restyles the existing markup without changing any content. */
+
+:root{
+  --ink:#000000; --soft:#1F1F1F; --faint:#4A4A4A; --line:#000000;
+  --paper:#FFFFFF; --wash:#FFFFFF; --gold:#D7FF3A; --slate:#000000;
+  --up:#2B3BFF; --down:#B3260A; --r:0px;
+  --lime:#D7FF3A; --blue:#2B3BFF; --hot:#FF4D1F; --rose:#FFE4DC;
+}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:#FFFFFF;color:#000;
+  font-variant-numeric:tabular-nums}
+.mono,td.num{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700}
+a{color:#2B3BFF;text-underline-offset:3px}
+a:hover{color:#000;background:var(--lime)}
+
+/* header */
+body>.top{background:#FFFFFF;border-bottom:3px solid #000;padding:12px 0}
+.brand{color:#000;font-weight:800;font-size:26px;letter-spacing:-.04em}
+.brand span{color:#000;background:var(--lime);border:2px solid #000;padding:0 4px;margin-left:1px}
+.brand:hover{background:none}
+body>.top nav a{color:#000;font-weight:700;font-size:14px;border:2px solid #000;padding:7px 11px;margin-left:8px;
+  display:inline-block;text-decoration:none}
+body>.top nav a:hover{background:#000;color:#fff}
+
+/* hero */
+.hero{background:#FFFFFF;border-bottom:3px solid #000}
+.hero h1{font-weight:800;letter-spacing:-.05em;line-height:.95;font-size:clamp(2.2rem,6.4vw,4.6rem);max-width:18ch}
+.hero .lede{color:#000;font-weight:500}
+.hero .lede b{background:var(--lime);padding:0 3px}
+
+h2{font-weight:800;letter-spacing:-.035em;font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1;
+  border-bottom:3px solid #000;padding-bottom:.35em}
+h3{font-weight:800;letter-spacing:-.02em;font-size:1.2rem}
+.crumb,.crumb a{color:#000;font-weight:600}
+
+/* boxes */
+.verdict,.card,.answer,.calc,.pick,.plan,.toc,.note,.disamb,.faq,.meta{
+  border:3px solid #000 !important;border-radius:0 !important;box-shadow:none;background:#FFFFFF}
+.verdict{box-shadow:8px 8px 0 #000}
+.verdict .k,.answer .lab,.toc p,.pick .pk,.vid .vk{color:#000;background:var(--lime);display:inline-block;
+  padding:3px 7px;border:2px solid #000;font-weight:800;letter-spacing:.06em}
+.score b{font-weight:800;font-size:4.2rem;letter-spacing:-.06em}
+.bars i{height:10px;border-radius:0;background:#fff;border:2px solid #000}
+.bars i::after{border-radius:0;background:var(--blue)}
+.note{background:var(--rose)}
+.note p,.disamb p{color:#000}
+.disamb{border-left:3px solid #000}
+
+/* buttons */
+.cta,.btn,.scta a,.plan .cta,.pick .cta{background:var(--lime) !important;color:#000 !important;border:3px solid #000;
+  border-radius:0 !important;font-weight:800;box-shadow:5px 5px 0 #000;transition:transform .08s,box-shadow .08s}
+.cta:hover,.btn:hover,.scta a:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #000;filter:none}
+.disc{color:#000;font-weight:500}
+
+/* plan cards and pick box */
+.plans{gap:22px}
+.plan{padding:20px 18px}
+.plan.top{box-shadow:10px 10px 0 var(--blue)}
+.plan .badge{background:var(--blue) !important;color:#fff !important;border:2px solid #000;border-radius:0 !important;
+  transform:rotate(3deg)}
+.plan .pp b{font-weight:800;font-size:30px;letter-spacing:-.03em}
+.plan .pr{display:inline-block;background:var(--hot);color:#000;font-weight:800;border:2px solid #000;padding:2px 7px}
+.plan li,.plan .pf{color:#000}
+.pick{background:#FFFFFF;box-shadow:8px 8px 0 var(--blue)}
+.pick .pkp b{font-weight:800;font-size:28px}
+.pick .pkp,.pick .pkalt{color:#000}
+
+/* tables */
+table{border:3px solid #000}
+th{background:#000;color:#fff;font-weight:800;letter-spacing:.04em;padding:10px}
+td{border-bottom:2px solid #000;padding:10px}
+tr:nth-child(even) td{background:#F4F4F4}
+
+/* figures and video */
+figure img,.vid video{border:3px solid #000;border-radius:0}
+figcaption,.vid .vc{color:#000}
+
+/* sticky mobile bar */
+.scta{background:#000;border-top:3px solid #000}
+.scta p{color:#fff}.scta p b{color:var(--lime)}
+
+/* toc */
+.toc a{border-bottom:2px solid var(--lime)}
+.toc a:hover{background:var(--lime)}
+
+/* footer */
+footer{background:#000;color:#fff;border-top:3px solid #000}
+footer a,footer nav a{color:#fff}
+footer a:hover{color:#000}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* text that used the old gold: make it readable on white */
+.k,.card .k,.toggle,.sticky b,ul.plain li:before,.honest li:before{color:var(--blue)}
+.verdict .k{color:#000}
+.toc p,.vid .vk{color:#000}
+
+/* forms and calculators */
+input,select,textarea{background:#FFFFFF !important;color:#000 !important;border:3px solid #000 !important;
+  border-radius:0 !important;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600}
+input::placeholder{color:#555 !important}
+label,.calc label,.lab{color:#000}
+.out{border-top:3px solid #000}
+.sticky{background:#000;color:#fff;border-top:3px solid #000}
+.sticky b{color:var(--lime)}
