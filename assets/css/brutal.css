@@ -102,3 +102,10 @@ label,.calc label,.lab{color:#000}
 .out{border-top:3px solid #000}
 .sticky{background:#000;color:#fff;border-top:3px solid #000}
 .sticky b{color:var(--lime)}
+
+@media (max-width:700px){
+  body>.top .wrap{flex-wrap:wrap;gap:10px}
+  body>.top nav{display:flex;flex-wrap:wrap;gap:6px}
+  body>.top nav a{margin-left:0;padding:5px 8px;font-size:12px;border-width:2px}
+  .verdict{box-shadow:5px 5px 0 #000}
+}
